@@ -1,6 +1,6 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { Prisma } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { requestSchema } from "./schema";
 
@@ -17,7 +17,7 @@ export async function GET(req: Request) {
   const { story_id, user_email } = parsedParams.data;
 
   try {
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== user_email) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -66,7 +66,7 @@ export async function POST(req: NextRequest) {
 
     const { story_id, user_email } = result.data;
 
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== user_email) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -148,7 +148,7 @@ export async function DELETE(req: NextRequest) {
 
     const { story_id, user_email } = result.data;
 
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== user_email) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }

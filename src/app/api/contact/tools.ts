@@ -1,9 +1,9 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { type Prisma } from "@prisma/client";
-import { getServerSession } from "next-auth";
 
 export async function isEditor() {
-  const session = await getServerSession();
+  const session = await auth();
   console.log(session);
   const user = await prisma.user.findUnique({
     where: { email: session?.user.email ?? "noemail" },

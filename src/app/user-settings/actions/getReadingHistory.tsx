@@ -1,6 +1,6 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { type Contributor } from "@prisma/client";
-import { getServerSession } from "next-auth";
 
 export type ReadingHistory = {
   story: {
@@ -13,7 +13,7 @@ export type ReadingHistory = {
 };
 
 export async function getSession() {
-  return await getServerSession();
+  return await auth();
 }
 
 export default async function getReadingHistory() {
