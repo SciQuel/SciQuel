@@ -1,5 +1,5 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { patchSchema, staffpickIdSchema } from "../schema";
 
@@ -22,7 +22,7 @@ export async function DELETE(
       );
     }
 
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -75,7 +75,7 @@ export async function PATCH(
       );
     }
 
-    const session = await getServerSession();
+    const session = await auth();
     const userPromise = prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });

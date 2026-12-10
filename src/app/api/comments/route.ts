@@ -1,8 +1,8 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable @typescript-eslint/no-unsafe-member-access */
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { createCommentSchema } from "./schema";
 
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const commentData = parsed.data;
 
     // to check auth session
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== commentData.userEmail) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -95,7 +95,7 @@ export async function GET(req: NextRequest) {
       );
     }
 
-    // const session = await getServerSession();
+    // const session = await auth();
     // if (session?.user.email !== userEmail) {
     //   return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     // }

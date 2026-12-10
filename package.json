@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@floating-ui/react": "^0.24.8",
-    "@google-cloud/storage": "^7.15.2",
+    "@google-cloud/storage": "^9.0.0",
     "@monaco-editor/react": "^4.5.1",
     "@prisma/client": "^5.22.0",
     "@tailwindcss/container-queries": "^0.1.1",
@@ -30,8 +30,8 @@
     "luxon": "^3.3.0",
     "monaco-editor": "^0.40.0",
     "next": "^15.5.15",
-    "next-auth": "^4.24.11",
-    "nodemailer": "^7",
+    "next-auth": "^5.0.0-beta.32",
+    "nodemailer": "^8.0.11",
     "postcss": "^8.4.49",
     "react": "19.2.4",
     "react-avatar-editor": "^14.0.0",
@@ -64,7 +64,7 @@
     "@types/jsonwebtoken": "^9.0.2",
     "@types/luxon": "^3.3.0",
     "@types/node": "^20.3.3",
-    "@types/nodemailer": "^7.0.9",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "19.2.14",
     "@types/react-avatar-editor": "^13.0.0",
     "@types/react-dom": "19.2.3",
@@ -75,7 +75,7 @@
     "eslint-config-prettier": "^8.8.0",
     "eslint-plugin-isaacscript": "^2.6.7",
     "eslint-plugin-prettier": "^4.2.1",
-    "prettier": "^2.8.8",
+    "prettier": "^3.10.2",
     "prettier-plugin-tailwindcss": "^0.3.0",
     "prisma": "^5.22.0",
     "tailwindcss-touch": "^1.0.1",
@@ -84,5 +84,11 @@
   "overrides": {
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3"
+  },
+  "allowScripts": {
+    "@prisma/client@5.22.0": true,
+    "@prisma/engines@5.22.0": true,
+    "bcrypt@6.0.0": true,
+    "prisma@5.22.0": true
   }
 }

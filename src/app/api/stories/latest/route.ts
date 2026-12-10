@@ -1,3 +1,4 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import {
   Category,
@@ -5,7 +6,6 @@ import {
   type ContributionType,
   type Story,
 } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { getStorySchema } from "./../schema";
 
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
   } = parsedParams.data;
 
   if (published === false) {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
