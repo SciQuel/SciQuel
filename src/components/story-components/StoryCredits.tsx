@@ -349,30 +349,33 @@ export default function StoryCredits({ story }: Props) {
         />
         <div
           ref={headerRef}
-          className={`relative m-10 flex min-h-0 w-full flex-col justify-end overflow-hidden `}
+          className="relative m-3 flex min-h-0 w-full min-w-0 flex-col justify-end overflow-hidden sm:m-6 lg:m-10"
         >
           <div
-            className={`flex w-4/5 flex-col overflow-hidden text-ellipsis rounded`}
+            className="flex w-full min-w-0 flex-col overflow-hidden text-ellipsis rounded sm:w-4/5"
             style={{
               backgroundColor: story.titleBackgroundColor,
             }}
           >
             <h1
-              className="mb-0 rounded-t-xl p-8 pb-0 font-customTest text-6xl font-bold sm:text-8xl lg:w-full"
+              className="mb-0 rounded-t-xl p-4 pb-0 font-customTest font-bold sm:p-6 sm:pb-0 lg:w-full lg:p-8 lg:pb-0"
               style={{
                 color: story.titleColor,
-                fontSize: `${Math.max(headerFont, 14)}px`,
-                lineHeight: `${Math.max(headerFont + 3, 14)}px`,
+                fontSize: `clamp(24px, 7vw, ${Math.max(headerFont, 24)}px)`,
+                lineHeight: "1.1",
               }}
             >
               {story.title}
             </h1>
             <h2
-              className="p-8 pt-0 font-besley text-2xl lg:w-full"
+              className="p-4 pt-2 font-besley sm:p-6 sm:pt-2 lg:w-full lg:p-8 lg:pt-2"
               style={{
                 color: story.summaryColor,
-                fontSize: `${Math.max(headerFont - 33, 14)}px`,
-                lineHeight: `${Math.max(headerFont - 28, 14)}px`,
+                fontSize: `clamp(16px, 3vw, ${Math.max(
+                  headerFont - 33,
+                  16,
+                )}px)`,
+                lineHeight: "1.3",
               }}
             >
               {story.summary}

@@ -31,17 +31,17 @@ export default function Header() {
     <header className=" sticky top-0 z-20 flex h-16 w-screen flex-col font-quicksand text-white ">
       <div className="absolute z-20 h-16  w-full bg-sciquelTeal">
         <div
-          className="pointer-events-none absolute top-0 flex h-16 w-full items-center justify-end px-6 py-2
-         text-xl font-thin leading-[2rem] sm:px-10 md:justify-center"
+          className="pointer-events-none absolute top-0 flex h-16 w-full items-center justify-center px-6 py-2
+         text-xl font-thin leading-[2rem] sm:px-10"
         >
           <Link className=" pointer-events-auto" href="/">
-            <SciquelLogo className="h-8 w-auto fill-white sm:h-10" />
+            <SciquelLogo className="h-auto w-[clamp(7rem,33vw,10rem)] max-w-[calc(100vw-8rem)] fill-white" />
             <span className="sr-only">Go to home page</span>
           </Link>
         </div>
-        <div className="flex w-full flex-row gap-4 px-4 py-[0.8rem] align-middle xs:px-10">
+        <div className="flex h-16 w-full flex-row items-center gap-4 px-4 xs:px-10">
           <SideBar />
-          <div className="top-0 hidden pt-1 sm:flex">
+          <div className="hidden items-center sm:flex">
             <Search className="h-[2rem] w-auto" />
 
             <form onSubmit={onSearch}>
