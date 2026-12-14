@@ -1,6 +1,6 @@
 // Server-side layout that restricts all staff-picks-preview pages to authenticated editors
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
 
 export default async function StaffPicksPreviewLayout({
@@ -8,7 +8,7 @@ export default async function StaffPicksPreviewLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession();
+  const session = await auth();
   if (!session?.user?.email) {
     redirect("/auth/login");
   }

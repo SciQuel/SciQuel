@@ -107,7 +107,7 @@ export default async function StoriesPage(props: ParamsPromise) {
 }
 
 // async function retrieveUserInteractions(storyId: string) {
-//   const userSession = await getServerSession();
+//   const userSession = await auth();
 //   if (userSession?.user.email) {
 //     const bookmarked = false;
 //     const brained = false;

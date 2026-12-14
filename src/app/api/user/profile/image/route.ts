@@ -1,15 +1,15 @@
 import { randomUUID } from "crypto";
+import { auth } from "@/auth";
 import { tagUser } from "@/lib/cache";
 import { bucket, bucketUrlPrefix } from "@/lib/gcs";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { putProfileImageSchema } from "./schema";
 
 export async function PUT(request: Request) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
     if (!session?.user || !session.user.email) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
@@ -61,7 +61,7 @@ export async function PUT(request: Request) {
 
 export async function DELETE() {
   try {
-    const session = await getServerSession();
+    const session = await auth();
     if (!session?.user || !session.user.email) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }

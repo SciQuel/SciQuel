@@ -1,5 +1,5 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { createCommentSchema } from "../schema";
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
 
     const replyData = parsed.data;
 
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== replyData.userEmail) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -88,7 +88,7 @@ export async function GET(req: NextRequest) {
       });
     }
 
-    // const session = await getServerSession();
+    // const session = await auth();
     // if (session?.user.email !== userEmail) {
     //   return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     // }
