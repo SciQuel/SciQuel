@@ -1,8 +1,8 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 
 export async function getSession() {
-  return await getServerSession();
+  return await auth();
 }
 
 export default async function getUserData() {

@@ -1,10 +1,10 @@
-import { getServerSession } from "next-auth";
+import { auth } from "@/auth";
 import Image from "next/image";
 import { redirect, RedirectType } from "next/navigation";
 import { type PropsWithChildren } from "react";
 
 export default async function LoginPage({ children }: PropsWithChildren) {
-  const session = await getServerSession();
+  const session = await auth();
   if (session) {
     redirect("/", RedirectType.push);
   }

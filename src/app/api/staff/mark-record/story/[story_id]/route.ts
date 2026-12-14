@@ -1,5 +1,5 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 
 interface Params {
@@ -13,7 +13,7 @@ export async function GET(
   const params = await props.params;
   try {
     const { story_id } = params;
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });

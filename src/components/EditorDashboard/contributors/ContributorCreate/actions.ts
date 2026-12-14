@@ -1,7 +1,7 @@
 "use server";
 
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { type ContributorResult } from "../ContributorSearch/actions";
 
 export async function createContributor(
@@ -12,7 +12,7 @@ export async function createContributor(
   slug: string,
 ) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
 
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },

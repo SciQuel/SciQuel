@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { auth } from "@/auth";
 import { bucket, bucketUrlPrefix } from "@/lib/gcs";
 import prisma from "@/lib/prisma";
 import {
@@ -8,7 +9,6 @@ import {
   type ContributionType,
   type Story,
 } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import slug from "slug";
 import { type z } from "zod";
@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
   } = parsedParams.data;
   // Can only retrieve unpublished stories if EDITOR
   if (published === false) {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -165,7 +165,7 @@ async function processThumbnailImage(
 
 export async function PUT(request: NextRequest) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });

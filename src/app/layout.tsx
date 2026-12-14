@@ -1,9 +1,9 @@
 import "./globals.css";
+import { auth } from "@/auth";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { authOptions } from "@/lib/auth";
 import clsx from "clsx";
-import { getServerSession } from "next-auth";
 import {
   Alegreya_Sans_SC,
   Besley,
@@ -51,7 +51,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   return (
     <html lang="en">
       <body

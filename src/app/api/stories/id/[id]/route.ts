@@ -1,6 +1,6 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { type ContributionType, type Prisma, type Story } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { patchStorySchema } from "../../schema";
 
@@ -92,7 +92,7 @@ export async function PATCH(
 ) {
   const params = await props.params;
   try {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });

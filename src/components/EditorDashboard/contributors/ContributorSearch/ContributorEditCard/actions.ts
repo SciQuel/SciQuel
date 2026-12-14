@@ -1,9 +1,9 @@
 "use server";
 
 import { randomUUID } from "crypto";
+import { auth } from "@/auth";
 import { bucket, bucketUrlPrefix } from "@/lib/gcs";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { z } from "zod";
 import { zfd } from "zod-form-data";
 import { type ContributorResult } from "../actions";
@@ -27,7 +27,7 @@ export async function replaceContributorImage(form: FormData) {
   const fileUrl = `${bucketUrlPrefix}${newFileName}`;
   console.log(fileUrl);
   try {
-    const session = await getServerSession();
+    const session = await auth();
 
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
@@ -87,7 +87,7 @@ export async function updateContributorTextFields(
   bio: string,
 ) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
 
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
