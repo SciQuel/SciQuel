@@ -1,4 +1,4 @@
-"use client";
+import Settings from "@/components/UserSettings/SettingsPage";
 
 import { StoryTopic } from "@prisma/client";
 import AccessibilityIcon from "/public/user-settings/setting-page/accessibility_icon.svg";
