@@ -1,5 +1,5 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 
 //to like a comment
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     }
 
     //to check auth session
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== userEmail) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
     }
 
     //to check auth session
-    const session = await getServerSession();
+    const session = await auth();
     if (session?.user.email !== userEmail) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }

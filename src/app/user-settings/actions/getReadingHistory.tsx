@@ -1,12 +1,6 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import {
-  type Category,
-  type ContributionType,
-  type Contributor,
-  type StoryTopic,
-  type StoryType,
-} from "@prisma/client";
-import { getServerSession } from "next-auth";
+import { type Contributor } from "@prisma/client";
 
 interface PageViewGet {
   createdAt: Date;
@@ -38,7 +32,7 @@ interface PageViewGet {
 export type ReadingHistory = PageViewGet[];
 
 export async function getSession() {
-  return await getServerSession();
+  return await auth();
 }
 
 export default async function getReadingHistory() {

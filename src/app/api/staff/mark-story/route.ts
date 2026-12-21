@@ -1,11 +1,11 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { postSchema } from "./schema";
 
 export async function POST(request: NextRequest) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
         { status: 400 },
       );
     }
-    const { description, story_id } = postParse.data;
+    const { description, story_id, author_name } = postParse.data;
 
     const storyPromise = prisma.story.findFirst({ where: { id: story_id } });
     const staffPickCheckPromise = prisma.staffPick.findUnique({
@@ -45,6 +45,7 @@ export async function POST(request: NextRequest) {
     const staffPickPromise = prisma.staffPick.create({
       data: {
         description,
+        authorName: author_name,
         storyId: story_id,
       },
     });

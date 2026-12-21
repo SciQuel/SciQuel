@@ -2,12 +2,12 @@ import prisma from "@/lib/prisma";
 import { AuthVerificationType, type User } from "@prisma/client";
 import bcrypt, { hashSync } from "bcrypt";
 import jwt from "jsonwebtoken";
-import { type AuthOptions } from "next-auth";
+import { type NextAuthConfig } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import env from "./env";
 import mailer from "./mailer";
 
-export const authOptions: AuthOptions = {
+export const authOptions: NextAuthConfig = {
   providers: [
     CredentialsProvider({
       name: "Credentials",
@@ -21,7 +21,7 @@ export const authOptions: AuthOptions = {
       },
       async authorize(credentials, _req) {
         const user = await prisma.user.findUnique({
-          where: { email: credentials?.email },
+          where: { email: credentials?.email as string },
         });
 
         if (user === null) {
@@ -29,7 +29,7 @@ export const authOptions: AuthOptions = {
         }
 
         const passwordMatch = await bcrypt.compare(
-          credentials?.password ?? "",
+          (credentials?.password as unknown as string) ?? "",
           user.passwordHash,
         );
 
@@ -74,6 +74,7 @@ export const authOptions: AuthOptions = {
           ...session.user,
           firstName: token.firstName,
           lastName: token.lastName,
+          roles: token.roles ?? [],
         },
       };
     },
@@ -85,10 +86,21 @@ export const authOptions: AuthOptions = {
           token.lastName = user.lastName;
           token.email = user.email;
           token.picture = user.avatarUrl;
+          token.roles = user.roles;
         }
       } else if (trigger === "signIn" && account) {
         token.firstName = user.firstName;
         token.lastName = user.lastName;
+        const dbUser = await prisma.user.findUnique({
+          where: { email: user.email! },
+        });
+        token.roles = dbUser?.roles ?? [];
+      } else if (!token.roles) {
+        // Backfill roles for existing JWTs created before this field was added
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.sub },
+        });
+        token.roles = dbUser?.roles ?? [];
       }
       return token;
     },

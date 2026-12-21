@@ -1,10 +1,10 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { ContributorCreateSchema } from "./schema";
 
 export async function POST(request: NextRequest) {
-  const session = await getServerSession();
+  const session = await auth();
 
   if (!session?.user.email) {
     return NextResponse.json(

@@ -1,12 +1,16 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { patchSchema, staffpickIdSchema } from "../schema";
 
 interface Params {
   staff_pick_id: string;
 }
-export async function DELETE(req: NextRequest, { params }: { params: Params }) {
+export async function DELETE(
+  req: NextRequest,
+  props: { params: Promise<Params> },
+) {
+  const params = await props.params;
   try {
     const { staff_pick_id } = params;
     //check valid type
@@ -18,7 +22,7 @@ export async function DELETE(req: NextRequest, { params }: { params: Params }) {
       );
     }
 
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -57,8 +61,9 @@ export async function DELETE(req: NextRequest, { params }: { params: Params }) {
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: Params },
+  props: { params: Promise<Params> },
 ) {
+  const params = await props.params;
   try {
     const { staff_pick_id } = params;
     //check valid type
@@ -70,7 +75,7 @@ export async function PATCH(
       );
     }
 
-    const session = await getServerSession();
+    const session = await auth();
     const userPromise = prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -98,11 +103,13 @@ export async function PATCH(
     }
 
     const description = parseSchema.data.description;
+    const authorName = parseSchema.data.author_name;
 
     const updateStaffPickPromise = prisma.staffPick.update({
       where: { id: staff_pick_id },
       data: {
         description,
+        authorName,
       },
     });
     //create record

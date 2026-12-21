@@ -1,9 +1,9 @@
 import "./globals.css";
+import { auth } from "@/auth";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { authOptions } from "@/lib/auth";
 import clsx from "clsx";
-import { getServerSession } from "next-auth";
 import {
   Alegreya_Sans_SC,
   Besley,
@@ -11,6 +11,8 @@ import {
   Source_Serif_4,
 } from "next/font/google";
 import AuthProvider from "./AuthProvider";
+
+export const fetchCache = "default-cache";
 
 export const metadata = {
   title: "SciQuel",
@@ -49,7 +51,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getServerSession(authOptions);
+  const session = await auth();
   return (
     <html lang="en">
       <body
@@ -70,15 +72,18 @@ export default async function RootLayout({
           >
             Skip to main content
           </a>
-          <div className=" min-h-screen">
+          <div className="flex min-h-screen flex-col">
             <Header></Header>
 
-            <main className=" font-quicksand xs:pt-10 sm:pt-10" id="main">
+            <main
+              id="main"
+              className="flex flex-1 flex-col pt-36 font-quicksand xs:pt-24 sm:pt-10"
+            >
               {children}
             </main>
-          </div>
 
-          <Footer />
+            <Footer />
+          </div>
         </AuthProvider>
       </body>
     </html>

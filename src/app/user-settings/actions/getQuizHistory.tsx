@@ -1,6 +1,6 @@
+import { auth } from "@/auth";
 import prisma from "@/lib/prisma";
 import { type QuizType, type StoryTopic } from "@prisma/client";
-import { getServerSession } from "next-auth";
 
 export type QuizHistory = {
   story: {
@@ -14,7 +14,7 @@ export type QuizHistory = {
 };
 
 export async function getSession() {
-  return await getServerSession();
+  return await auth();
 }
 
 export default async function getQuizHistory() {

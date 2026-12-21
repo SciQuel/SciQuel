@@ -1,7 +1,7 @@
+import { auth } from "@/auth";
 import mailer from "@/lib/mailer";
 import prisma from "@/lib/prisma";
 import { type ContactStatus } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import { contactPatchSchema } from "../../schema";
 
@@ -9,8 +9,12 @@ interface Params {
   id: unknown;
 }
 
-export async function PATCH(req: NextRequest, { params }: { params: Params }) {
-  const session = await getServerSession();
+export async function PATCH(
+  req: NextRequest,
+  props: { params: Promise<Params> },
+) {
+  const params = await props.params;
+  const session = await auth();
   const user = await prisma.user.findUnique({
     where: { email: session?.user.email ?? "noemail" },
   });

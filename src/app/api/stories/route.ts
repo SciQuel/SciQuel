@@ -1,4 +1,5 @@
 import { randomUUID } from "crypto";
+import { auth } from "@/auth";
 import { bucket, bucketUrlPrefix } from "@/lib/gcs";
 import prisma from "@/lib/prisma";
 import {
@@ -8,7 +9,6 @@ import {
   type ContributionType,
   type Story,
 } from "@prisma/client";
-import { getServerSession } from "next-auth";
 import { NextResponse, type NextRequest } from "next/server";
 import slug from "slug";
 import { type z } from "zod";
@@ -22,6 +22,14 @@ export type Stories = (Story & {
     };
     contributionType: ContributionType;
   }[];
+  // Included by the Prisma query so staff-pick features can read the pick metadata
+  staffPick: {
+    id: string;
+    storyId: string;
+    description: string;
+    authorName: string;
+    createdAt: Date;
+  } | null;
 })[];
 
 export type GetStoriesResult = {
@@ -54,7 +62,7 @@ export async function GET(req: NextRequest) {
   } = parsedParams.data;
   // Can only retrieve unpublished stories if EDITOR
   if (published === false) {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -82,7 +90,9 @@ export async function GET(req: NextRequest) {
             }
           : {}),
         published,
-        staffPick: staff_pick ? { isNot: null } : undefined,
+        // Support both "already picked" and "not yet picked" story searches.
+        ...(staff_pick === true ? { staffPick: { isNot: null } } : {}),
+        ...(staff_pick === false ? { staffPick: { is: null } } : {}),
         ...(topic ? { topics: { has: topic } } : {}),
         storyType: type,
         category: category,
@@ -113,7 +123,7 @@ export async function GET(req: NextRequest) {
     });
 
     const numStories = await prisma.story.count({
-      where: query.where,
+      where: { category: Category.ARTICLE, ...query.where },
     });
 
     return NextResponse.json({
@@ -155,7 +165,7 @@ async function processThumbnailImage(
 
 export async function PUT(request: NextRequest) {
   try {
-    const session = await getServerSession();
+    const session = await auth();
     const user = await prisma.user.findUnique({
       where: { email: session?.user.email ?? "noemail" },
     });
@@ -165,6 +175,7 @@ export async function PUT(request: NextRequest) {
     }
 
     const parsedRequest = putStorySchema.safeParse(await request.formData());
+    console.log(`parsed request ${JSON.stringify(parsedRequest)}`);
     if (!parsedRequest.success) {
       return NextResponse.json({ error: "Bad Request" }, { status: 400 });
     }
@@ -194,11 +205,16 @@ export async function PUT(request: NextRequest) {
           .file(story.thumbnailUrl.slice(bucketUrlPrefix.length))
           .delete({ ignoreNotFound: true });
       }
-
+      console.log(
+        `title color ${parsedRequest.data.titleColor}, title background ${parsedRequest.data.titleBackgroundColor}`,
+      );
       await prisma.story.update({
         where: { id: parsedRequest.data.id },
         data: {
           title: parsedRequest.data.title,
+          titleColor: parsedRequest.data.titleColor ?? "#ffffff",
+          titleBackgroundColor:
+            parsedRequest.data.titleBackgroundColor ?? "#000000",
           summary: parsedRequest.data.summary,
           thumbnailUrl,
           coverCaption: parsedRequest.data.imageCaption,
@@ -208,14 +224,15 @@ export async function PUT(request: NextRequest) {
 
       return NextResponse.json({ id: parsedRequest.data.id });
     }
-
     const newStory = await prisma.story.create({
       data: {
         title: parsedRequest.data.title,
         summary: parsedRequest.data.summary,
         storyType: StoryType.ESSAY,
         category: Category.ARTICLE,
-        titleColor: "#ffffff",
+        titleColor: parsedRequest.data.titleColor ?? "#ffffff",
+        titleBackgroundColor:
+          parsedRequest.data.titleBackgroundColor ?? "#000000",
         slug: slug(parsedRequest.data.title),
         summaryColor: "#ffffff",
         createdAt: timestamp,
