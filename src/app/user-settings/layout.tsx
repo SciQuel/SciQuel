@@ -13,9 +13,9 @@ export default function Layout(props: { children: React.ReactNode }) {
     );
   }
   return (
-    <div className="min-h-screen bg-[#F8F8FF] px-8">
+    <div className="min-h-screen bg-[#F8F8FF] px-8 md:grid md:grid-cols-[14rem_minmax(0,1fr)] md:gap-8">
       <Sidebar />
-      {props.children}
+      <div className="min-w-0">{props.children}</div>
     </div>
   );
 }

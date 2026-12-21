@@ -113,7 +113,7 @@ function ToggleSwitch({ id }: { id: string }) {
 
 export default function Settings() {
   return (
-    <div className="relative flex grow flex-col gap-8 py-6 md:pl-56">
+    <div className="relative flex grow flex-col gap-8 py-6 ">
       {/* Feature Section */}
       <section>
         <div className="flex items-center gap-1">
@@ -150,16 +150,20 @@ export default function Settings() {
         </p>
         <div className="grid max-h-64 auto-rows-max grid-cols-1 gap-2 overflow-auto rounded-md border bg-white p-4 md:grid-cols-2">
           {Object.keys(StoryTopic).map((topic, idx) => (
-            <div className="flex items-center gap-1" key={idx}>
+            <div className="flex min-h-8 items-center gap-2" key={idx}>
               <input
                 placeholder="topic"
                 type="checkbox"
                 value={topic}
-                className="mr-2"
+                className="shrink-0"
               />
-              {iconMap[topic as keyof typeof StoryTopic]}
-              {topic.charAt(0) +
-                topic.slice(1).replace(/_/g, " ").toLowerCase()}
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+                {iconMap[topic as keyof typeof StoryTopic]}
+              </span>
+              <span>
+                {topic.charAt(0) +
+                  topic.slice(1).replace(/_/g, " ").toLowerCase()}
+              </span>
             </div>
           ))}
         </div>
