@@ -27,7 +27,7 @@ export default function BookmarksBox() {
   }, [userEmail]);
 
   return (
-    <div className="m-3 flex w-full flex-col rounded-lg border-2 border-solid border-gray-200 p-4">
+    <div className="m-3 flex w-full flex-col rounded-lg border-2 border-solid border-gray-200 bg-white p-4 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
       <h1 className="text-xl font-semibold">Bookmarks</h1>
       <br />
 
@@ -64,7 +64,7 @@ export default function BookmarksBox() {
                       {bookmark.story.title}
                     </h2>
                     {author && (
-                      <p className="mt-1 text-xs text-[#696969]">
+                      <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
                         By {author.firstName} {author.lastName}
                       </p>
                     )}

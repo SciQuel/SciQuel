@@ -29,9 +29,9 @@ export default function TopFlex() {
   const session = useSession();
 
   return (
-    <div className="max-h-screen flex-col px-8">
+    <div className="max-h-screen flex-col px-8 text-gray-900 dark:text-gray-100">
       {/* N.B.: pulls from session info and the user's time of day to create a customized greeting */}
-      <h1 className="my-10 ml-3 text-2xl font-semibold text-[#52928E]">
+      <h1 className="my-10 ml-3 text-2xl font-semibold text-[#52928E] dark:text-teal-300">
         Good {timeOfDay()}, {session.data?.user.firstName}!
       </h1>
 

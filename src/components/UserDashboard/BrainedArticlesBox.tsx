@@ -138,7 +138,7 @@ export default function BrainedArticleBox() {
   }, [URL, user_email]);
 
   return (
-    <div className="m-3 flex w-full flex-col justify-items-stretch rounded-lg border-2 border-solid border-gray-200 p-4">
+    <div className="m-3 flex w-full flex-col justify-items-stretch rounded-lg border-2 border-solid border-gray-200 bg-white p-4 text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100">
       <h1 className="text-xl font-semibold">Brained Articles</h1>
 
       <br></br>
