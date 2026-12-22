@@ -53,7 +53,15 @@ export default async function RootLayout({
 }) {
   const session = await auth();
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var theme=localStorage.getItem('theme');var dark=theme==='dark'||(theme!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dark)}catch(e){}",
+          }}
+        />
+      </head>
       <body
         className={clsx(
           quicksand.variable,
@@ -62,7 +70,7 @@ export default async function RootLayout({
           alegreyaSansSC.variable,
           sourceSerif4.variable,
 
-          "flex min-h-screen flex-col",
+          "flex min-h-screen flex-col bg-white text-gray-900 dark:bg-gray-900 dark:text-white",
         )}
       >
         <AuthProvider session={session}>
