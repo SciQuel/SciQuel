@@ -4,7 +4,7 @@ import DashboardQuizRecap from "@/components/UserSettings/dashboard/DashboardQui
 
 export default function UserDashPage() {
   return (
-    <div className="relative flex grow flex-col pt-6 ">
+    <div className="relative flex grow flex-col pt-6">
       <DashboardGreeting />
       <DashboardQuizRecap />
       <DashboardArticles />
