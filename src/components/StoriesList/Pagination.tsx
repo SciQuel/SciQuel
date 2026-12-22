@@ -38,7 +38,7 @@ function createPageList(
 
   if (curr_page !== 1) {
     pageList.push(
-      <li className="w-fit">
+      <li className="w-fit" key="previous-page">
         <a
           className="break-words"
           href={`${usePathname()}?${new URLSearchParams({
@@ -54,12 +54,17 @@ function createPageList(
 
   if (curr_page - offset > 1) {
     pageList.push(
-      <PaginationNumber params={params} page={1} curr_page={curr_page} />,
+      <PaginationNumber
+        key={`pagination-${curr_page}`}
+        params={params}
+        page={1}
+        curr_page={curr_page}
+      />,
     );
   }
 
   if (curr_page - offset - 1 > 1) {
-    pageList.push(<li>...</li>);
+    pageList.push(<li key="leading-ellipsis">...</li>);
   }
 
   for (let page = curr_page - offset; page <= curr_page + offset; page++) {
@@ -68,17 +73,23 @@ function createPageList(
     }
 
     pageList.push(
-      <PaginationNumber params={params} page={page} curr_page={curr_page} />,
+      <PaginationNumber
+        key={`page-${page}`}
+        params={params}
+        page={page}
+        curr_page={curr_page}
+      />,
     );
   }
 
   if (curr_page + offset + 1 < total_pages) {
-    pageList.push(<li>...</li>);
+    pageList.push(<li key="trailing-ellipsis">...</li>);
   }
 
   if (curr_page + offset < total_pages) {
     pageList.push(
       <PaginationNumber
+        key={`page-${total_pages}`}
         params={params}
         page={total_pages}
         curr_page={curr_page}
@@ -88,7 +99,7 @@ function createPageList(
 
   if (curr_page !== total_pages) {
     pageList.push(
-      <li>
+      <li key="next-page">
         <a
           href={`${usePathname()}?${new URLSearchParams({
             ...params,
