@@ -120,7 +120,6 @@
 export default function DashboardArticles() {
   return (
     <section className="my-12 grid grow grid-cols-1 gap-8 lg:grid-cols-2">
-      <p>temp</p>
       {/* Brained Articles */}
       {/* <DashboardCard
         title="Brained Articles"

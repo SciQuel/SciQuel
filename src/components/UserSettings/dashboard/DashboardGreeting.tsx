@@ -15,6 +15,6 @@ export default function DashboardGreeting() {
     //   user={currUser}
     //   readingHistory={readingHistory as ReadingHistory[]}
     // />
-    <div>temp</div>
+    <div></div>
   );
 }
