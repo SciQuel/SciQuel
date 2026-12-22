@@ -8,11 +8,13 @@ function SidebarItem(props: {
   children: React.ReactNode;
   path: string;
   href: string;
+  prefetch?: boolean;
 }) {
   const active = props.path === props.href;
   return (
     <Link
       href={props.href}
+      prefetch={props.prefetch}
       className={clsx({
         "hover:font-semibold": true,
         "hover:text-red-800": true,
@@ -40,7 +42,11 @@ export default function Sidebar() {
       </h2>
       <div className="mt-8 flex min-h-0 flex-1 flex-col">
         <nav className="flex flex-wrap justify-between gap-4 gap-y-8 text-center text-xl text-[#50808e] md:flex-col md:gap-y-2 md:text-left">
-          <SidebarItem href="/user-settings/dashboard" path={path}>
+          <SidebarItem
+            href="/user-settings/dashboard"
+            path={path}
+            prefetch={false}
+          >
             Dashboard
           </SidebarItem>
           <SidebarItem href="/user-settings/reading-history" path={path}>
