@@ -19,7 +19,7 @@ import SecurityIcon from "/public/user-settings/setting-page/security_icon.svg";
 import SociologyIcon from "/public/user-settings/setting-page/sociology_icon.svg";
 import TechIcon from "/public/user-settings/setting-page/tech_icon.svg";
 import clsx from "clsx";
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const iconMap: Record<StoryTopic, ReactNode> = {
   CHEMISTRY: <ChemistryIcon className="w-6" />,
@@ -83,22 +83,36 @@ function FontSlider() {
   );
 }
 
-function ToggleSwitch({ id }: { id: string }) {
-  const [isChecked, setIsChecked] = useState(true);
+function ToggleSwitch({
+  id,
+  isOff,
+  onChange,
+}: {
+  id: string;
+  isOff?: boolean;
+  onChange?: (isChecked: boolean) => void;
+}) {
+  const [internalIsOff, setInternalIsOff] = useState(true);
+  const effectiveIsOff = isOff ?? internalIsOff;
+
   return (
     <label
       htmlFor={id}
       className={clsx({
         "relative h-10 w-20 rounded-full": true,
-        "bg-[#A6A6A6]": isChecked,
-        "bg-[#69A297]": !isChecked,
+        "bg-[#A6A6A6]": effectiveIsOff,
+        "bg-[#69A297]": !effectiveIsOff,
       })}
     >
       <input
         type="checkbox"
         id={id}
+        checked={!effectiveIsOff}
         className="peer sr-only"
-        onChange={(e) => setIsChecked(e.target.checked ? false : true)}
+        onChange={(event) => {
+          setInternalIsOff(!event.target.checked);
+          onChange?.(event.target.checked);
+        }}
       />
       <span className="absolute left-11 top-1 h-4/5 w-2/5 rounded-full bg-white drop-shadow-lg transition-all duration-300 peer-checked:left-1"></span>
       <span className="absolute left-2.5 top-2 h-4/5 w-2/5 text-base text-white transition-all duration-300 peer-checked:opacity-0">
@@ -112,6 +126,18 @@ function ToggleSwitch({ id }: { id: string }) {
 }
 
 export default function Settings() {
+  const [isDarkOff, setIsDarkOff] = useState(true);
+
+  useEffect(() => {
+    setIsDarkOff(!document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleDarkMode = (isChecked: boolean) => {
+    setIsDarkOff(!isChecked);
+    document.documentElement.classList.toggle("dark", isChecked);
+    localStorage.setItem("theme", isChecked ? "dark" : "light");
+  };
+
   return (
     <div className="relative flex grow flex-col gap-8 py-6 ">
       {/* Feature Section */}
@@ -123,7 +149,7 @@ export default function Settings() {
         <p className="mb-4 text-lg text-stone-500">
           Toggle article features on and off
         </p>
-        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold">
+        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold text-gray-900 dark:bg-gray-800 dark:text-white dark:ring-1 dark:ring-gray-700">
           <li className="flex h-16 items-center justify-between">
             Reading History
             <ToggleSwitch id="reading-history" />
@@ -148,7 +174,7 @@ export default function Settings() {
         <p className="mb-4 text-lg text-stone-500">
           Pick the curated content you want to see most.
         </p>
-        <div className="grid max-h-64 auto-rows-max grid-cols-1 gap-2 overflow-auto rounded-md border bg-white p-4 md:grid-cols-2">
+        <div className="grid max-h-64 auto-rows-max grid-cols-1 gap-2 overflow-auto rounded-md border bg-white p-4 text-gray-900 dark:bg-gray-800 dark:text-white dark:ring-1 dark:ring-gray-700 md:grid-cols-2">
           {Object.keys(StoryTopic).map((topic, idx) => (
             <div className="flex min-h-8 items-center gap-2" key={idx}>
               <input
@@ -178,7 +204,7 @@ export default function Settings() {
         <p className="mb-4 text-lg text-stone-500">
           Protect your privacy and manage your account
         </p>
-        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold">
+        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold text-gray-900 dark:bg-gray-800 dark:text-white dark:ring-1 dark:ring-gray-700">
           <li className="flex h-16 items-center justify-between">
             Change username or password
           </li>
@@ -201,7 +227,7 @@ export default function Settings() {
         <p className="mb-4 text-lg text-stone-500">
           Manage your alerts and notifications{" "}
         </p>
-        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold">
+        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold text-gray-900 dark:bg-gray-800 dark:text-white dark:ring-1 dark:ring-gray-700">
           <li className="flex h-16 items-center justify-between">
             Email me about new articles
           </li>
@@ -225,9 +251,14 @@ export default function Settings() {
         <p className="mb-4 text-lg text-stone-500">
           Enable or disable accessibility features
         </p>
-        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold">
+        <ul className="divide-y rounded-md border bg-white px-4 text-xl font-semibold text-gray-900 dark:bg-gray-800 dark:text-white dark:ring-1 dark:ring-gray-700">
           <li className="flex h-16 items-center justify-between">
-            Dark mode <ToggleSwitch id="dark-mode" />
+            Dark mode
+            <ToggleSwitch
+              id="dark-mode"
+              isOff={isDarkOff}
+              onChange={toggleDarkMode}
+            />
           </li>
           <li className="flex h-32 flex-col justify-between py-4">
             <p className="">Text size (px)</p>
