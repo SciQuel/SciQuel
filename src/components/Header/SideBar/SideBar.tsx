@@ -24,12 +24,12 @@ export default function SideBar() {
   return (
     <div>
       <button
-        className="h-[2rem] cursor-pointer"
+        className="flex h-8 w-8 cursor-pointer flex-col justify-center gap-1.5"
         onClick={() => setShowSideBar((showSideBar) => !showSideBar)}
       >
-        <div className="mx-3.5 my-1.5 h-1 w-8 bg-white"></div>
-        <div className="mx-3.5 my-1.5 h-1 w-8 bg-white"></div>
-        <div className="mx-3.5 my-1.5 h-1 w-8 bg-white"></div>
+        <div className="h-1 w-full bg-white"></div>
+        <div className="h-1 w-full bg-white"></div>
+        <div className="h-1 w-full bg-white"></div>
         <span className="sr-only">Open Sidebar</span>
       </button>
 

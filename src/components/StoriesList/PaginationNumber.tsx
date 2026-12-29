@@ -12,7 +12,7 @@ interface Props {
 
 export default function PaginationNumber({ params, page, curr_page }: Props) {
   return (
-    <li key={`pagination-item-${page}`}>
+    <li>
       <a
         className={
           (page === curr_page

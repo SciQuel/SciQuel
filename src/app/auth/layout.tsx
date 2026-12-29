@@ -44,7 +44,7 @@ export default async function LoginPage({ children }: PropsWithChildren) {
           alt="SciQuel Logo"
           width={400}
           height={100}
-          className="pointer-events-none relative z-10 h-auto w-[30cqw] select-none"
+          className="pointer-events-none relative z-10 h-auto w-[30cqw] select-none dark:opacity-100"
           priority
         />
       </div>

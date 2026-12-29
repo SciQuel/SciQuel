@@ -34,7 +34,7 @@ export default function ArticleCard({
           className={clsx(
             `flex h-full w-full cursor-pointer overflow-clip rounded-lg transition hover:scale-[1.02]`,
             {
-              "border border-sciquelCardBorder bg-sciquelCardBg": !(
+              "border border-sciquelCardBorder bg-sciquelCardBg dark:border-gray-700 dark:bg-gray-800": !(
                 mini && preferHorizontal
               ),
               "ml-auto w-[175px]": mini && preferHorizontal,
@@ -64,7 +64,7 @@ export default function ArticleCard({
                 <div className="">
                   <p
                     className={clsx(
-                      "m-0 text-sciquelMuted",
+                      "m-0 text-sciquelMuted dark:text-gray-400",
                       mini ? "text-sm" : "text-base",
                     )}
                   >
@@ -78,7 +78,7 @@ export default function ArticleCard({
               <div>
                 <h2
                   className={clsx(
-                    "line-clamp-2 font-customTest font-medium",
+                    "line-clamp-2 font-customTest font-medium text-gray-900 dark:text-white",
                     mini
                       ? preferHorizontal
                         ? "text-lg leading-tight"
@@ -92,7 +92,9 @@ export default function ArticleCard({
               <div className="flex items-center">
                 <p
                   className={clsx(
-                    mini ? "line-clamp-2 text-xs" : "line-clamp-3",
+                    mini
+                      ? "line-clamp-2 text-xs text-gray-700 dark:text-gray-300"
+                      : "line-clamp-3 text-gray-700 dark:text-gray-300",
                   )}
                 >
                   {subtitle}
@@ -101,7 +103,7 @@ export default function ArticleCard({
             </div>
             <div
               className={clsx(
-                "flex flex-row flex-wrap justify-between font-sourceSerif4 font-[350] text-sciquelMuted",
+                "flex flex-row flex-wrap justify-between font-sourceSerif4 font-[350] text-sciquelMuted dark:text-gray-400",
                 mini ? "text-xs" : "text-sm",
               )}
             >
